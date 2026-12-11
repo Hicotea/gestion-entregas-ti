@@ -1,0 +1,487 @@
+/* ==========================================================================
+   GESTIÓN ENTREGAS CONTOSO TIC — DESIGN SYSTEM TOKENS & FOUNDATIONS
+   Single Source of Truth (Etapa 3)
+   Rules: docs/redesign/00-RULES.md (R3, R5, R7, R11)
+   Master Spec: design-system/MASTER.md
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. LOCAL TYPOGRAPHY (@fontsource — WOFF2 ONLY, R3b)
+   CSP: font-src 'self' (No external CDNs, no data: URIs, no legacy .woff)
+   -------------------------------------------------------------------------- */
+
+/* Plus Jakarta Sans — Display, Headings & KPIs */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2') format('woff2');
+}
+
+/* Inter — UI Body, Controls, Tables & Labels */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('@fontsource/inter/files/inter-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('@fontsource/inter/files/inter-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('@fontsource/inter/files/inter-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('@fontsource/inter/files/inter-latin-700-normal.woff2') format('woff2');
+}
+
+/* JetBrains Mono — Asset Tags, Serials, Codes & UPN */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2') format('woff2');
+}
+
+/* --------------------------------------------------------------------------
+   2. PRIMITIVE & SCALE TOKENS (:root)
+   -------------------------------------------------------------------------- */
+:root {
+  /* --- 2.1. Contoso TIC Corporate Primary Scale (50–900, R5) --- */
+  --primary-50: #EFF7E9;
+  --primary-50-rgb: 239 247 233;
+  --primary-100: #DCEFD0;
+  --primary-100-rgb: 220 239 208;
+  --primary-200: #BCE0A6;
+  --primary-200-rgb: 188 224 166;
+  --primary-300: #94CC73;
+  --primary-300-rgb: 148 204 115;
+  --primary-400: #76BF48;
+  --primary-400-rgb: 118 191 72;
+  --primary-500: #61B22E; /* Verde Institucional Contoso TIC (Marca) */
+  --primary-500-rgb: 97 178 46;
+  --primary-600: #439750; /* Verde Corporativo Oscuro */
+  --primary-600-rgb: 67 151 80;
+  --primary-700: #2F7A3E; /* Verde Acción (WCAG AA 5.12:1 sobre blanco) */
+  --primary-700-rgb: 47 122 62;
+  --primary-800: #235D2F; /* Verde Profundo (WCAG AAA 7.85:1 sobre #EFF7E9) */
+  --primary-800-rgb: 35 93 47;
+  --primary-900: #184122;
+  --primary-900-rgb: 24 65 34;
+
+  /* --- 2.2. Neutral & Corporate Charcoal Scale (0–950) --- */
+  --neutral-0: #FFFFFF;
+  --neutral-0-rgb: 255 255 255;
+  --neutral-50: #F8FAFC;
+  --neutral-50-rgb: 248 250 252;
+  --neutral-100: #F1F5F9;
+  --neutral-100-rgb: 241 245 249;
+  --neutral-200: #E2E8F0;
+  --neutral-200-rgb: 226 232 240;
+  --neutral-300: #CBD5E1;
+  --neutral-300-rgb: 203 213 225;
+  --neutral-400: #94A3B8;
+  --neutral-400-rgb: 148 163 184;
+  --neutral-500: #64748B;
+  --neutral-500-rgb: 100 116 139;
+  --neutral-600: #475569;
+  --neutral-600-rgb: 71 85 105;
+  --neutral-700: #334155;
+  --neutral-700-rgb: 51 65 85;
+  --neutral-800: #262625;
+  --neutral-800-rgb: 38 38 37;
+  --neutral-900: #1C1C1B; /* Carbón Institucional Contoso TIC */
+  --neutral-900-rgb: 28 28 27;
+  --neutral-950: #111815;
+  --neutral-950-rgb: 17 24 21;
+
+  /* --- 2.3. Typography Tokens --- */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Type Scale Sizes & Line Heights */
+  --text-display-size: 1.75rem;   /* 28px */
+  --text-display-line: 2.125rem;  /* 34px */
+  --text-h1-size: 1.5rem;         /* 24px */
+  --text-h1-line: 2rem;           /* 32px */
+  --text-h2-size: 1.125rem;       /* 18px */
+  --text-h2-line: 1.625rem;       /* 26px */
+  --text-h3-size: 1rem;           /* 16px */
+  --text-h3-line: 1.5rem;         /* 24px */
+  --text-h4-size: 0.875rem;       /* 14px */
+  --text-h4-line: 1.25rem;        /* 20px */
+  --text-body-size: 0.875rem;     /* 14px */
+  --text-body-line: 1.25rem;      /* 20px */
+  --text-small-size: 0.75rem;     /* 12px */
+  --text-small-line: 1rem;        /* 16px */
+  --text-caption-size: 0.6875rem; /* 11px */
+  --text-caption-line: 0.875rem;  /* 14px */
+  --text-mono-size: 0.75rem;      /* 12px */
+  --text-mono-line: 1rem;         /* 16px */
+
+  /* --- 2.4. Spacing & Layout Scale (Base 4px / 8px) --- */
+  --space-0: 0px;
+  --space-1: 0.25rem;    /* 4px */
+  --space-1-5: 0.375rem; /* 6px */
+  --space-2: 0.5rem;     /* 8px */
+  --space-2-5: 0.625rem; /* 10px */
+  --space-3: 0.75rem;    /* 12px */
+  --space-3-5: 0.875rem; /* 14px */
+  --space-4: 1rem;       /* 16px */
+  --space-5: 1.25rem;    /* 20px */
+  --space-6: 1.5rem;     /* 24px */
+  --space-8: 2rem;       /* 32px */
+  --space-10: 2.5rem;    /* 40px */
+  --space-12: 3rem;      /* 48px */
+  --space-16: 4rem;      /* 64px */
+
+  /* Shell Layout Dimensions */
+  --header-height: 4rem;     /* 64px */
+  --container-max: 90rem;    /* 1440px */
+
+  /* Named Layout Spacing Aliases */
+  --space-xs: var(--space-1);   /* 4px */
+  --space-sm: var(--space-2);   /* 8px */
+  --space-md: var(--space-3);   /* 12px */
+  --space-lg: var(--space-4);   /* 16px */
+  --space-xl: var(--space-6);   /* 24px */
+  --margin-mobile: 1rem;        /* 16px */
+  --margin-desktop: 1.5rem;     /* 24px */
+  --gutter-desktop: 1rem;       /* 16px */
+
+  /* --- 2.5. Border Radii --- */
+  --radius-xs: 0.25rem;   /* 4px — Technical serial chips */
+  --radius-sm: 0.375rem;  /* 6px — Compact inner controls */
+  --radius-md: 0.5rem;    /* 8px — Buttons, inputs, topbar links */
+  --radius-lg: 0.75rem;   /* 12px — Cards, tables, modals */
+  --radius-xl: 1rem;      /* 16px — Feature containers */
+  --radius-full: 9999px;  /* Pill badges & avatars */
+
+  /* --- 2.6. Motion & Transitions (150ms–300ms) --- */
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+  --duration-slow: 280ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* --- 2.7. Z-Index Scale --- */
+  --z-base: 0;
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-dropdown: 35;
+  --z-sidebar: 40;
+  --z-overlay: 45;
+  --z-modal: 50;
+  --z-toast: 60;
+  --z-tooltip: 70;
+
+  /* --- 2.8. Breakpoints (Iframe-first reference tokens, R11) --- */
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  --bp-2xl: 1536px;
+}
+
+/* --------------------------------------------------------------------------
+   3. SEMANTIC THEME TOKENS — MODO CLARO ÚNICO (R15)
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* --- 3.1. Canonical Surface Hierarchy (Tarea F: Separación por superficies) --- */
+  --bg: #F1F5F2;               /* Lienzo general de la app con matiz salvia suave */
+  --bg-rgb: 241 245 242;
+  --surface-sunken: #E4ECE7;   /* Fondos hundidos: barras de filtro, cabeceras de tabla */
+  --surface-sunken-rgb: 228 236 231;
+  --surface: #FFFFFF;          /* Tarjetas, KPIs, tabla principal, inputs y selects */
+  --surface-rgb: 255 255 255;
+  --surface-raised: #FFFFFF;   /* Popovers, menús desplegables y modales (con sombra) */
+  --surface-raised-rgb: 255 255 255;
+
+  /* Surface Aliases for UI Components */
+  --bg-app: var(--bg);
+  --bg-app-rgb: var(--bg-rgb);
+  --bg-card: var(--surface);
+  --bg-card-rgb: var(--surface-rgb);
+  --bg-elevated: var(--surface-raised);
+  --bg-elevated-rgb: var(--surface-raised-rgb);
+  --bg-subtle: var(--surface-sunken);
+  --bg-subtle-rgb: var(--surface-sunken-rgb);
+  --bg-muted: #D5DFD9;
+  --bg-muted-rgb: 213 223 217;
+  --bg-interactive: #C5D2CA;
+  --bg-interactive-rgb: 197 210 202;
+  --bg-input: #FFFFFF;
+  --bg-input-rgb: 255 255 255;
+  --bg-overlay: rgba(20, 26, 23, 0.45);
+
+  /* --- 3.2. Canonical Borders (Tarea E & F: Estructurales suaves vs Interactivos >= 3.0:1) --- */
+  --border-subtle: #D5DFD9;    /* Línea fina y suave (1px) para separación estructural de tarjetas y filas */
+  --border-subtle-rgb: 213 223 217;
+  --border: #76867E;           /* 3.83:1 sobre #FFFFFF | 3.45:1 sobre #F1F5F2 (Controles interactivos: select, input, botón secundario) */
+  --border-rgb: 118 134 126;
+  --border-default: var(--border);
+  --border-default-rgb: var(--border-rgb);
+  --border-strong: #52635A;    /* 6.38:1 sobre #FFFFFF | 5.75:1 sobre #F1F5F2 (Hover de controles, checkboxes) */
+  --border-strong-rgb: 82 99 90;
+  --border-focus: #2F7A3E;     /* 5.28:1 sobre #FFFFFF */
+
+  /* --- 3.3. Semantic Typography Colors (WCAG AA >= 4.5:1) --- */
+  --text-primary: #141A17;     /* 17.65:1 sobre #FFFFFF | 15.92:1 sobre #F1F5F2 */
+  --text-primary-rgb: 20 26 23;
+  --text-secondary: #3B4A42;   /* 9.36:1 sobre #FFFFFF  | 8.44:1 sobre #F1F5F2 */
+  --text-secondary-rgb: 59 74 66;
+  --text-muted: #52635A;       /* 6.38:1 sobre #FFFFFF  | 5.75:1 sobre #F1F5F2 */
+  --text-muted-rgb: 82 99 90;
+  --text-on-brand: #111714;    /* 6.84:1 sobre #61B22E */
+  --text-brand: #235D2F;       /* 7.85:1 sobre #FFFFFF  | 6.86:1 sobre #E6F4DE */
+  --text-brand-rgb: 35 93 47;
+
+  /* --- 3.4. Brand & Danger Action Tokens --- */
+  --brand-action-bg: #61B22E;
+  --brand-action-bg-hover: #529B24;
+  --brand-action-text: #235D2F;
+  --brand-tint-bg: #E6F4DE;
+  --brand-tint-border: #5E9E3B; /* 3.27:1 sobre #FFFFFF */
+  --danger-action-bg: #C81E1E;
+  --danger-action-bg-hover: #991B1B;
+  --text-on-danger: #FFFFFF;    /* 5.74:1 sobre #C81E1E */
+
+  /* Logo Surface Plate */
+  --logo-surface-bg: #FFFFFF;
+  --logo-surface-border: var(--border-subtle);
+
+  /* --- 3.5. Semantic Feedback & KPI/Badge Tints (WCAG AA) --- */
+  /* Success */
+  --status-success-bg: #E3F6EC;
+  --status-success-border: #389660; /* 3.68:1 sobre #FFFFFF */
+  --status-success-text: #14532D;   /* 8.10:1 sobre #E3F6EC */
+  --status-success-dot: #16A34A;
+  --status-success-rgb: 20 83 45;
+
+  /* Warning */
+  --status-warning-bg: #FEF3D6;
+  --status-warning-border: #B47812; /* 3.73:1 sobre #FFFFFF */
+  --status-warning-text: #78350F;   /* 8.21:1 sobre #FEF3D6 */
+  --status-warning-dot: #D97706;
+  --status-warning-rgb: 120 53 15;
+
+  /* Error / Danger */
+  --status-error-bg: #FDE8E8;
+  --status-error-border: #C84B4B;   /* 4.60:1 sobre #FFFFFF */
+  --status-error-text: #7F1D1D;     /* 8.53:1 sobre #FDE8E8 */
+  --status-error-dot: #DC2626;
+  --status-error-rgb: 127 29 29;
+
+  /* Info */
+  --status-info-bg: #E6F0FE;
+  --status-info-border: #467FD4;    /* 4.00:1 sobre #FFFFFF */
+  --status-info-text: #1E3A8A;      /* 9.01:1 sobre #E6F0FE */
+  --status-info-dot: #2563EB;
+  --status-info-rgb: 30 58 138;
+
+  /* --- 3.6. Shadows & Focus Ring --- */
+  --shadow-xs: 0 1px 2px 0 rgba(15, 23, 20, 0.04);
+  --shadow-sm: 0 2px 6px -1px rgba(15, 23, 20, 0.06), 0 1px 2px -1px rgba(15, 23, 20, 0.04);
+  --shadow-md: 0 4px 12px -2px rgba(15, 23, 20, 0.08), 0 2px 4px -2px rgba(15, 23, 20, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 20, 0.09), 0 4px 6px -4px rgba(15, 23, 20, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(15, 23, 20, 0.14), 0 8px 10px -6px rgba(15, 23, 20, 0.07);
+  --focus-ring-color: rgba(97, 178, 46, 0.35);
+  --focus-ring-error: rgba(200, 30, 30, 0.25);
+  --focus-ring: 0 0 0 3px var(--focus-ring-color);
+
+  /* Sidebar Shell Tokens */
+  --sidebar-bg: #18201C;
+  --sidebar-surface: #212D27;
+  --sidebar-text: #F1F5F3;
+  --sidebar-text-muted: #A3B5AC;
+  --sidebar-border: #768B80;
+
+  /* Scrollbar Tokens */
+  --scrollbar-track: #E4ECE7;
+  --scrollbar-thumb: #76867E;
+  --scrollbar-thumb-hover: #52635A;
+
+  /* --- 3.7. Temporary Compatibility Aliases (in use by unmigrated screens) --- */
+  --brand-green: var(--brand-action-bg);
+  --brand-green-rgb: var(--primary-500-rgb);
+  --brand-green-dark: var(--primary-600);
+  --brand-green-action: var(--text-brand);
+  --brand-black: var(--text-primary);
+  --eda-black: var(--text-primary);
+  --brand-green-50: var(--brand-tint-bg);
+}
+
+/* --------------------------------------------------------------------------
+   4. BASE STYLES: RESET, GLOBAL TYPOGRAPHY, NATIVE CONTROLS, FOCUS & SCROLLBARS
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--bg-app);
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--font-sans);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+  color: var(--text-primary);
+  background-color: var(--bg-app);
+}
+
+/* Explicit Native Form Controls & Select Options (Tarea B) */
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--text-primary);
+  background-color: var(--bg-input);
+}
+
+option,
+optgroup {
+  color: var(--text-primary);
+  background-color: var(--surface);
+}
+
+/* Iframe-safe root container (avoids rigid 100vh double scrollbars, R11) */
+#root {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Global Accessible Focus Ring (:focus-visible) */
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible),
+input:focus:not(:focus-visible),
+select:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Code, Serials & Tabular Numbers */
+code,
+pre,
+kbd,
+samp,
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Discreet Scrollbars for High-Density Tables, Drawers & Iframe Viewport */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: var(--radius-full);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+/* Reduced Motion Accessibility Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
